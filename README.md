@@ -1,8 +1,8 @@
 # RAHA
 
-A small fragrance-house concept for scents that feel personal, warm, and worth coming back to.
+A small fragrance-store concept I built for scents that feel personal, warm, and worth coming back to.
 
-RAHA is a cinematic perfume storefront built with plain HTML, CSS, and JavaScript. There is no framework and no build pipeline hiding behind it. The site uses Supabase for accounts, favourites, reviews, orders, checkout, and stock, and it can be deployed as a static site on Vercel.
+RAHA is a perfume storefront built with plain HTML, CSS, and JavaScript. There is no framework or build step. Supabase handles accounts, favourites, reviews, orders, checkout, and stock, and the finished site can be deployed to Vercel as a static site.
 
 The idea was simple: make choosing a fragrance feel less like filling out a form and more like finding something that belongs to you.
 
@@ -26,7 +26,7 @@ The idea was simple: make choosing a fragrance feel less like filling out a form
 - Filter inventory by low-stock and out-of-stock status
 - Work comfortably on desktop and mobile
 
-The visual language is dark amber, tactile, and editorial. The copy is deliberately specific and conversational instead of trying to sound like generic perfume advertising.
+I kept the visual direction dark and warm, with a lot of amber, texture, and space. I also tried to write the product copy like someone describing a scent, rather than like a template for perfume advertising.
 
 ---
 
@@ -54,7 +54,7 @@ Then open:
 http://localhost:3000/
 ```
 
-There is no install step and no compile step. For local previewing, make sure your static server exposes `public/` at the site root so `/media/...` asset URLs resolve correctly.
+There is no install step and no compile step. The important part is that the server exposes `public/` at the site root, because the pages expect `/media/...` URLs to work.
 
 ---
 
@@ -109,7 +109,7 @@ Guests can browse the collection without signing in. Account features, favourite
 └── vercel.json                deployment and security headers
 ```
 
-The JavaScript is split into small controllers rather than one enormous inline script. Product IDs, URL slugs, local images, and Supabase records are kept aligned so the collection and detail pages agree with each other.
+I split the JavaScript into smaller controllers instead of keeping everything in one giant script. Product IDs, URL slugs, local images, and Supabase records still need to match, otherwise the collection and detail pages start disagreeing with each other.
 
 ---
 
@@ -153,7 +153,7 @@ Import the repository into Vercel with no build command and no output directory.
 6. Keep the slug identical in the database, filename, and URL.
 7. Run the checks above before pushing.
 
-You can also change the copy, notes, prices, colours, films, and typography without changing the controller and database contracts.
+You can change the copy, notes, prices, films, and typography fairly safely. Changes to the data shape or the way products are identified may also need changes in the controllers and database.
 
 ---
 
